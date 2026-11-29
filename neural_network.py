@@ -6,14 +6,13 @@ class neuron:
 
     def predict(self,input1,input2):
         z = input1*self.weight1+self.weight2*input2+self.bias
-        print(z)
+        print("z = ",z)
         if z < 0:
             return 0
         else:
             return 1
     def train(self,input1,input2,expected,lr):
         prediction = self.predict(input1,input2)
-
         error = expected-prediction
 
         self.weight1 = self.weight1+lr*error*input1
