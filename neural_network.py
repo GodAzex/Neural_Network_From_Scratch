@@ -36,17 +36,17 @@ class neuron:
     
 train_data = [(0,0,0),(1,0,0),(0,1,0),(1,1,1)]
 learning_rate = 0.1
-
+max_epochs = 1000
 
 neuron1 = neuron(0,0,0)
 print(neuron1.weight1,neuron1.weight2,neuron1.bias)
 
-while True:
-    acc = neuron1.accuracy(train_data=train_data)
+for i in range(max_epochs):
+    
     for a,b,c in train_data:
         neuron1.train(a,b,c,learning_rate)
-        
-    print(acc)
+    acc = neuron1.accuracy(train_data=train_data)
+    print(f"Epoch {i+1}: Accuracy = {acc}%")
     if acc == 100.0:
         break
     
