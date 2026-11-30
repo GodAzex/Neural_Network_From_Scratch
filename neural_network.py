@@ -6,7 +6,6 @@ class neuron:
 
     def predict(self,input1,input2):
         z = input1*self.weight1+self.weight2*input2+self.bias
-        print("z = ",z)
         if z < 0:
             return 0
         else:
@@ -19,20 +18,37 @@ class neuron:
         self.weight1 = self.weight1+lr*error*input1
         self.weight2 = self.weight2+lr*error*input2
         self.bias = self.bias+lr*error
-            
+
+    def accuracy(self,train_data):
+        total_calculation:int = 0
+        true_calculation:int = 0
+
+        for in1,in2,expected in train_data:
+            x = self.predict(in1,in2)
+            if x == expected:
+                total_calculation+=1
+                true_calculation+=1
+            else:
+                total_calculation+=1
+
+        accuration = true_calculation/total_calculation*100
+        return accuration
+    
 train_data = [(0,0,0),(1,0,0),(0,1,0),(1,1,1)]
 learning_rate = 0.1
 
 
-neuron1 = neuron(0.2,0.5,-0.8)
-
-print(neuron1.weight1,neuron1.weight2,neuron1.bias)
-for a,b,c in train_data:
-    neuron1.train(a,b,c,learning_rate)
-
+neuron1 = neuron(0,0,0)
 print(neuron1.weight1,neuron1.weight2,neuron1.bias)
 
 while True:
-    in1 = float(input("input1= "))
-    in2 = float(input("input2= "))
-    print("Result: ",neuron1.predict(in1,in2))
+    acc = neuron1.accuracy(train_data=train_data)
+    for a,b,c in train_data:
+        neuron1.train(a,b,c,learning_rate)
+        
+    print(acc)
+    if acc == 100.0:
+        break
+    
+
+
