@@ -1,6 +1,6 @@
 class neuron:
-    def __init__(self,weights,bias):
-        self.weights = weights
+    def __init__(self,weight,bias):
+        self.weights = weight
         self.bias = bias
 
     def predict(self,inputs):
@@ -18,8 +18,8 @@ class neuron:
     def train(self,expected,lr,inputs):
         prediction = self.predict(inputs=inputs)
         error = expected-prediction
-
-        for i in range(len(weights)):
+        
+        for i in range(len(self.weights)):
             self.weights[i] = self.weights[i]+lr*error*inputs[i]
         self.bias = self.bias+lr*error
 
@@ -42,27 +42,15 @@ train_data = [(0,0,0),(1,0,0),(0,1,0),(1,1,1)]
 learning_rate = 0.1
 
 inputs = [1,0,1,1]
-weights = [0,0,0,0]
+weight = [0,0,0,0]
 bias = -0.7
 
 
-neuron1 = neuron(weights=weights,bias=bias)
+neuron1 = neuron(weights=weight,bias=bias)
 
 for i in range(4):
     print(f"weights = {neuron1.weights[i]} bias = {neuron1.bias}")
 
-neuron1.train(1,0.1,inputs)
-print("after the train -----------------------------")
-for i in range(4):
-    print(f"weights = {neuron1.weights[i]} bias = {neuron1.bias}")
-neuron1.train(1,0.1,inputs)
-print("after the train -----------------------------")
-for i in range(4):
-    print(f"weights = {neuron1.weights[i]} bias = {neuron1.bias}")
-neuron1.train(1,0.1,inputs)
-print("after the train -----------------------------")
-for i in range(4):
-    print(f"weights = {neuron1.weights[i]} bias = {neuron1.bias}")
 neuron1.train(1,0.1,inputs)
 print("after the train -----------------------------")
 for i in range(4):
