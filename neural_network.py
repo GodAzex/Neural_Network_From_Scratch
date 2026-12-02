@@ -7,20 +7,24 @@ class neuron:
         z = 0
         count = 0
         for i in inputs:
-            print(f"input = {i} weights = {weights[count]}")
+            z += i*weights[count]
             count+=1
-            
+        
+        z += bias
+
         if z < 0:
             return 0
         else:
             return 1
         
-    #def train(self,input1,input2,expected,lr):
-        prediction = self.predict(input1,input2)
+    def train(self,expected,lr,inputs):
+        prediction = self.predict(inputs=inputs)
         error = expected-prediction
 
-        self.weight1 = self.weight1+lr*error*input1
-        self.weight2 = self.weight2+lr*error*input2
+        for i in weights:
+            print(i)
+        #self.weight1 = self.weight1+lr*error*input1
+        #self.weight2 = self.weight2+lr*error*input2
         self.bias = self.bias+lr*error
 
     def accuracy(self,train_data):
@@ -41,13 +45,13 @@ class neuron:
 train_data = [(0,0,0),(1,0,0),(0,1,0),(1,1,1)]
 learning_rate = 0.1
 
-inputs = [1,0,1,1]
-weights = [0.2,0.3,0.1,0.2]
-bias = 0
+inputs = [1,1,1,1,0,1]
+weights = [0.2,1,0.1,0.2,0.5,0.2]
+bias = -0.7
 
 
 neuron1 = neuron(weights=weights,bias=bias)
-neuron1.predict(inputs=inputs)
+print(neuron1.predict(inputs=inputs))
 
 
     
