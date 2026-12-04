@@ -67,5 +67,23 @@ for i in range(max_epochs):
 
     if acc == 100.0:
         break
+
+while True:
+    input1 = int(input("input1 = "))
+    input2 = int(input("input2 = "))
+    input3 = int(input("input3 = "))
+    input4 = int(input("input4 = "))
+    inputstest = [input1,input2,input3,input4]
+    
+    valid = True
+    for i in inputstest:
+        if i not in [0,1]:
+            valid = False
+            break
+    if valid == False:
+        print("inputs should be 0 or 1")
+        continue
+        
+    print(neuron1.predict(inputs=inputstest))
     
 
