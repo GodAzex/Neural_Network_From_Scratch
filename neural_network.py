@@ -1,3 +1,5 @@
+from itertools import product
+
 class neuron:
     def __init__(self,weight_data,bias):
         self.weights = weight_data.copy()
@@ -40,15 +42,16 @@ class neuron:
         accuration = true_calculation/total_calculation*100
         return accuration
 
-train_data = [
-    ([0,0,],0),
-    ([1,0,],0),
-    ([0,1],0),
-    ([1,1,],1)
-]
+train_data = []
+for inputs in product([0,1],repeat=4):
+    expected = int(all(inputs))
+    inputs = list(inputs)
+    train_data.append((inputs,expected))
+
+print(train_data)
 learning_rate = 0.1
-weight = [-50,10]
-bias = 100
+weight = [-5,1,0,6]
+bias = 0
 max_epochs = 1000
 
 neuron1 = neuron(weight_data=weight,bias=bias)
@@ -65,3 +68,4 @@ for i in range(max_epochs):
     if acc == 100.0:
         break
     
+
