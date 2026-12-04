@@ -48,12 +48,12 @@ weight = [0,0]
 bias = 0
 train_data = []
 for inputs in product([0,1],repeat=len(weight)):
-    expected = int(any(inputs))
+    expected = bool(sum(inputs) == 1)
     inputs = list(inputs)
     train_data.append((inputs,expected))
 print(train_data)
 
-max_epochs = 1000
+max_epochs = 10000
 
 neuron1 = neuron(weight_data=weight,bias=bias)
 
