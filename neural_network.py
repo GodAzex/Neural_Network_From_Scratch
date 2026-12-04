@@ -42,16 +42,17 @@ class neuron:
         accuration = true_calculation/total_calculation*100
         return accuration
 
+
+learning_rate = 0.1
+weight = [0,0]
+bias = 0
 train_data = []
-for inputs in product([0,1],repeat=4):
-    expected = int(all(inputs))
+for inputs in product([0,1],repeat=len(weight)):
+    expected = int(any(inputs))
     inputs = list(inputs)
     train_data.append((inputs,expected))
-
 print(train_data)
-learning_rate = 0.1
-weight = [-5,1,0,6]
-bias = 0
+
 max_epochs = 1000
 
 neuron1 = neuron(weight_data=weight,bias=bias)
@@ -71,9 +72,7 @@ for i in range(max_epochs):
 while True:
     input1 = int(input("input1 = "))
     input2 = int(input("input2 = "))
-    input3 = int(input("input3 = "))
-    input4 = int(input("input4 = "))
-    inputstest = [input1,input2,input3,input4]
+    inputstest = [input1,input2]
     
     valid = True
     for i in inputstest:
