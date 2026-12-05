@@ -48,7 +48,7 @@ weight = [0,0]
 bias = 0
 train_data = []
 for inputs in product([0,1],repeat=len(weight)):
-    expected = bool(sum(inputs) == 1)
+    expected = int(all(inputs))
     inputs = list(inputs)
     train_data.append((inputs,expected))
 print(train_data)
@@ -56,33 +56,33 @@ print(train_data)
 max_epochs = 10000
 
 neuron1 = neuron(weight_data=weight,bias=bias)
+if __name__ == "__main__":
+    for i in range(max_epochs):
+        neuron1.train(train_data=train_data, lr=learning_rate)
+        acc = neuron1.accuracy(train_data=train_data)
 
-for i in range(max_epochs):
-    neuron1.train(train_data=train_data, lr=learning_rate)
-    acc = neuron1.accuracy(train_data=train_data)
+        print(f"Epoch {i+1} | Accuracy: {acc:.1f}%")
+        print(f"Weights: {neuron1.weights}")
+        print(f"Bias: {neuron1.bias:.2f}")
+        print("-----------------------------")
 
-    print(f"Epoch {i+1} | Accuracy: {acc:.1f}%")
-    print(f"Weights: {neuron1.weights}")
-    print(f"Bias: {neuron1.bias:.2f}")
-    print("-----------------------------")
-
-    if acc == 100.0:
-        break
-
-while True:
-    input1 = int(input("input1 = "))
-    input2 = int(input("input2 = "))
-    inputstest = [input1,input2]
-    
-    valid = True
-    for i in inputstest:
-        if i not in [0,1]:
-            valid = False
+        if acc == 100.0:
             break
-    if valid == False:
-        print("inputs should be 0 or 1")
-        continue
+
+    while True:
+        input1 = int(input("input1 = "))
+        input2 = int(input("input2 = "))
+        inputstest = [input1,input2]
         
-    print(neuron1.predict(inputs=inputstest))
+        valid = True
+        for i in inputstest:
+            if i not in [0,1]:
+                valid = False
+                break
+        if valid == False:
+            print("inputs should be 0 or 1")
+            continue
+            
+        print(neuron1.predict(inputs=inputstest))
     
 
