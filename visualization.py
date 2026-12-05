@@ -1,13 +1,15 @@
 import matplotlib.pyplot as plt
-from neural_network import train_data
+from neural_network import train_data,neuron
 
+neuron0 = neuron([0,0],0)
 
-for inputs,expected in train_data:
-    x = inputs[0]
-    y = inputs[1]
-    expected = all(inputs)
-    if expected:
-        plt.scatter(x=x,y=y,color="green")
-    else:
-        plt.scatter(x=x,y=y,color="red")
-plt.show()
+max_epoch = 1000
+
+for i in range(max_epoch):
+    print(f"Weights = {neuron0.weights},bias = {neuron0.bias}")
+    
+    neuron0.train(train_data=train_data,lr=0.1)
+    acc = neuron0.accuracy(train_data=train_data)
+    
+    if 100 == acc:
+        break
