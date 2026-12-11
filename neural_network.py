@@ -44,29 +44,19 @@ class neuron:
 
 
 learning_rate = 0.1
-weight = [0,0]
-bias = 0
-train_data = []
-for inputs in product([0,1],repeat=len(weight)):
-    expected = int(all(inputs))
-    inputs = list(inputs)
-    train_data.append((inputs,expected))
-print(train_data)
 
-max_epochs = 10000
+def creating_database(choice):
+    train_data = []
 
-neuron1 = neuron(weight_data=weight,bias=bias)
+    for inputs in product([0,1],repeat=2):
+        if choice == "1":
+            expected = int(all(inputs))
+        elif choice == "2":
+            expected = int(any(inputs))
+        elif choice == "3":
+            expected = int(sum(inputs)==1)
+        else:
+            print("Invalid database choice")
+        train_data.append((list(inputs),expected))
 
-for i in range(max_epochs):
-    neuron1.train(train_data=train_data, lr=learning_rate)
-    acc = neuron1.accuracy(train_data=train_data)
-
-    print(f"Epoch {i+1} | Accuracy: {acc:.1f}%")
-    print(f"Weights: {neuron1.weights}")
-    print(f"Bias: {neuron1.bias:.2f}")
-    print("-----------------------------")
-
-    if acc == 100.0:
-        break
-
-
+    return train_data
