@@ -1,4 +1,4 @@
-# Perception Playground
+# Perceptron Playground
 
 ## About
 
